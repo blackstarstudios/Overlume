@@ -58,6 +58,9 @@ class User:
         self.y = 0
         self.score = 0
 
+    def __repr__(self) -> str:
+        return f"{self.name}, the {self.gender} {self.race} {self.jobs[0]}, is LVL {self.lvl}"
+    
     def heal(self, amount: int):
         if self.hp + amount < self.hpmax:
             self.hp += amount

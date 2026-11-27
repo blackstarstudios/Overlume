@@ -8,14 +8,14 @@ def main():
     while state.run:
         menu.main_menu()
         while state.options:
-            menu.options_menu()
+            menu.options_menu(1)
             while state.settings:
                 menu.settings_menu()
 
         while state.play:
             menu.gamescreen()
-            while state.game_options:
-                menu.game_options_menu()
+            while state.options:
+                menu.options_menu(2)
                 while state.settings:
                     menu.settings_menu()
 

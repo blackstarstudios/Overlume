@@ -15,7 +15,7 @@ def main_menu():
     sutil.clear()
     style.borderline()
     print("OVERLUME")
-    style.deepline()
+    style.sectionline()
     print("1. START GAME")
     print("2. LOAD GAME")
     print("3. OPTIONS")
@@ -46,6 +46,7 @@ def load_menu():
     sutil.clear()
     style.borderline()
     print("WHAT DO YOU WANT TO LOAD?")
+    style.sectionline()
     print(f"Save file 1 -> Last saved on DATE")
     print(f"Save file 2 -> Last saved on DATE")
     print(f"Save file 3 -> Last saved on DATE")
@@ -56,68 +57,73 @@ def save_menu():
     sutil.clear()
     style.borderline()
     print("WHERE DO YOU WANT TO SAVE?")
+    style.sectionline()
     print(f"Save file 1 -> Last saved on DATE")
     print(f"Save file 2 -> Last saved on DATE")
     print(f"Save file 3 -> Last saved on DATE")
     style.borderline()
     sutil.proceed()
 
-def options_menu():
-    sutil.clear()
-    style.borderline()
-    print("OPTIONS:")
-    print("1. SCOREBOARD")
-    print("2. SETTINGS")
-    style.seperator()
-    print("0. BACK TO MAIN MENU")
-    style.borderline()
-    x = sutil.decision()
+def options_menu(setup: int):
+    if setup == 1:
+        sutil.clear()
+        style.borderline()
+        print("OPTIONS:")
+        style.sectionline()
+        print("1. SCOREBOARD")
+        print("2. SETTINGS")
+        style.seperator()
+        print("0. BACK TO MAIN MENU")
+        style.borderline()
+        x = sutil.decision()
 
-    match x:
-        case 0:
-            state.options = False
-        case 1:
-            scorescreen()
-        case 2:
-            state.settings = True
-        case _:
-            pass
+        match x:
+            case 0:
+                state.options = False
+            case 1:
+                scorescreen()
+            case 2:
+                state.settings = True
+            case _:
+                pass
+    else:
+        sutil.clear()
+        style.borderline()
+        print("OPTIONS:")
+        style.sectionline()
+        print("1. RESUME GAME")
+        print("2. SAVE GAME")
+        print("3. LOAD GAME")
+        print("4. SCOREBOARD")
+        print("5. SETTINGS")
+        style.seperator()
+        print("0. QUIT GAME")
+        style.borderline()
+        x = sutil.decision()
 
-def game_options_menu():
-    sutil.clear()
-    style.borderline()
-    print("OPTIONS:")
-    print("1. RESUME GAME")
-    print("2. SAVE GAME")
-    print("3. LOAD GAME")
-    print("4. SCOREBOARD")
-    print("5. SETTINGS")
-    style.seperator()
-    print("0. QUIT GAME")
-    style.borderline()
-    x = sutil.decision()
+        match x:
+            case 0:
+                state.options = False
+                state.play = False
+            case 1:
+                state.options = False
+            case 2:
+                save_menu()
+            case 3:
+                load_menu()
+            case 4:
+                scorescreen()
+            case 5:
+                state.settings = True
+            case _:
+                pass
 
-    match x:
-        case 0:
-            state.game_options = False
-            state.play = False
-        case 1:
-            state.game_options = False
-        case 2:
-            save_menu()
-        case 3:
-            load_menu()
-        case 4:
-            scorescreen()
-        case 5:
-            state.settings = True
-        case _:
-            pass
 
 def settings_menu():
     sutil.clear()
     style.borderline()
     print("SETTINGS:")
+    style.sectionline()
     print("1. GENERAL")
     print("2. AUDIO")
     print("3. CONTROLS")
@@ -150,6 +156,7 @@ def scorescreen():
     sutil.clear()
     style.borderline()
     print("SCOREBOARD:")
+    style.sectionline()
     print(f"CURENT SCORE --> {player.score} PTS")
     print("BEST SCORE --> 4324923434 PTS")
     style.borderline()
@@ -166,6 +173,7 @@ def creditscreen():
     sutil.clear()
     style.borderline()
     print("CREDITS:")
+    style.sectionline()
     print("HEAD DEVELOPER --> Malgrieve")
     print("DEVELOPERS --> ")
     print("CONTRIBUTORS --> ")
@@ -178,12 +186,12 @@ def gamescreen():
     style.borderline()
     print(f"LOCATION: STARTING PLAINS | ({player.x}, {player.y})")
     print(f"TIME: 8:00 AM")
-    style.sectionline()
+    style.line()
     print(f"NAME: {player.name}, {player.titles[0]}")
-    print("100 / 100 HP")
-    print("STAT 50 / 50 MP")
-    print("STAT 50 / 50 AP")
-    print("STAT 50 / 50 SP")
+    print(f"{player.hp} / {player.hpmax} HP")
+    print(f"{player.mp} / {player.mpmax} MP")
+    print(f"{player.ap} / {player.apmax} AP")
+    print(f"{player.sp} / {player.spmax} SP")
     print(f"PRIMARY: {player.primary}")
     print(f"LUMS: {player.lums}")
     style.sectionline()
@@ -200,7 +208,7 @@ def gamescreen():
 
     match x:
         case 0:
-            state.game_options = True
+            state.options = True
         case 1:
             pass
         case _:

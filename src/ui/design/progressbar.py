@@ -1,0 +1,4 @@
+# Progressbars
+
+fullbar = "█"
+nullbar = "_"
