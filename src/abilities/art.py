@@ -21,13 +21,13 @@ shield_smash = Technique("Water Bubble", "A stream of bubbles", 10, 10)
 holy_slash = Technique("Aqua Jet", "A blast of hot water", 20, 20)
 final_judgement = Technique("Hydroscythe", "An ultra blade of water", 30, 30)
 
-rock_throw = Technique("Rock Throw", "throw a rock", 10, 10)
-stone_spikes = Technique("Stone Spikes", "Hurl a stone spike", 20, 20)
-earthquake = Technique("Earthquake", "Cause the area to rupture", 30, 30)
+spell_slash = Technique("Rock Throw", "throw a rock", 10, 10)
+dual_strikes = Technique("Stone Spikes", "Hurl a stone spike", 20, 20)
+mana_incision = Technique("Earthquake", "Cause the area to rupture", 30, 30)
 
-air_gust = Technique("Air Gust", "Release a gust of air", 10, 10)
-wind_cutter = Technique("wind Cutter", "A thin slice of air", 20, 20)
-tornado = Technique("Tornado", "A raging torrent of wind", 30, 30)
+thousand_slashes = Technique("Air Gust", "Release a gust of air", 10, 10)
+titan_slam = Technique("wind Cutter", "A thin slice of air", 20, 20)
+kingslayer = Technique("Kingslayer ", "A raging torrent of wind", 30, 30)
 
 class BattleArt(Ability):
 
