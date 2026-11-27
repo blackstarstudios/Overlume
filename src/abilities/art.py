@@ -13,21 +13,21 @@ class Technique:
     def __repr__(self) -> str:
         return f"{self.name} - Damage: {self.damage}, Cost: {self.cost} | (TECHNIQUE)"
 
-down_cut = Technique("Flare Blast", "A spark of fire", 10, 10)
-spinning_slash = Technique("Fireball", "A ball of fire", 20, 20)
-royal_execution = Technique("Inferno Wall", "A wall of fire", 30, 30)
+down_cut = Technique("Down Cut", "A spark of fire", 10, 10)
+spinning_slash = Technique("Spinning Slash", "A whirlwind of slashes", 20, 20)
+royal_execution = Technique("Royal Execution", "An authorized last attack", 30, 30)
 
-shield_smash = Technique("Water Bubble", "A stream of bubbles", 10, 10)
-holy_slash = Technique("Aqua Jet", "A blast of hot water", 20, 20)
-final_judgement = Technique("Hydroscythe", "An ultra blade of water", 30, 30)
+shield_smash = Technique("Shield Smash", "A brunt artack with a shield", 10, 10)
+holy_slash = Technique("Holy Slash", "Divinity-infused blade slash", 20, 20)
+final_judgement = Technique("Final Judgement", "A peak attack of ultimate judgement", 30, 30)
 
-spell_slash = Technique("Rock Throw", "throw a rock", 10, 10)
-dual_strikes = Technique("Stone Spikes", "Hurl a stone spike", 20, 20)
-mana_incision = Technique("Earthquake", "Cause the area to rupture", 30, 30)
+spell_slash = Technique("Spell Slash", "Mana-infused blade slash", 10, 10)
+dual_strikes = Technique("Dual Strikes", "Strike a tatget from a single point twice", 20, 20)
+mana_incision = Technique("Mana Incision", "An ultra blade of mana infused aura", 30, 30)
 
-thousand_slashes = Technique("Air Gust", "Release a gust of air", 10, 10)
-titan_slam = Technique("wind Cutter", "A thin slice of air", 20, 20)
-kingslayer = Technique("Kingslayer ", "A raging torrent of wind", 30, 30)
+thousand_slashes = Technique("Thousand Slashes", "A move of 1000 cuts targets weak points", 10, 10)
+titan_slam = Technique("Titan Slam", "A damaging aerial slam", 20, 20)
+kingslayer = Technique("Kingslayer ", "The final beheding move", 30, 30)
 
 class BattleArt(Ability):
 
