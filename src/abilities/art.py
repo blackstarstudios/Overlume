@@ -29,7 +29,7 @@ thousand_slashes = Technique("Thousand Slashes", "A move of 1000 cuts targets we
 titan_slam = Technique("Titan Slam", "A damaging aerial slam", 20, 20)
 kingslayer = Technique("Kingslayer ", "The final beheding move", 30, 30)
 
-class BattleArt(Ability):
+class Art(Ability):
 
     def __init__(self, name: str, description: str, techniques: list) -> None:
         super().__init__(name, description)
@@ -39,7 +39,7 @@ class BattleArt(Ability):
     def __repr__(self) -> str:
         return f"{self.name} - Level {self.level} | (ART)"
 
-kingsguard = BattleArt("Kingsguard Art", "Art that guard's the king", [down_cut])
-palantir = BattleArt("Palantir Art", "Art that maintains the Lord's Justice", [shield_smash])
-arcane_battler = BattleArt("Arcane Battler Art", "Art that infuses weaponplay and magic", [rock_throw])
-dragon_slayer = BattleArt("Dragon Slayer Art", "Art that maximizes killing intent for dragons", [air_gust])
+kingsguard = Art("Kingsguard Art", "Art that guard's the king", [down_cut])
+palantir = Art("Palantir Art", "Art that maintains the Lord's Justice", [shield_smash])
+arcane_battler = Art("Arcane Battler Art", "Art that infuses weaponplay and magic", [spell_slash])
+dragon_slayer = Art("Dragon Slayer Art", "Art that maximizes killing intent for dragons", [thousand_slashes])

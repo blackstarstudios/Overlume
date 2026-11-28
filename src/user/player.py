@@ -5,7 +5,7 @@ class User:
     BASE_XP_MULTIPLIER: float = 0.934242432
 
     def __init__(self, name: str, gender: str, race: str,
-                 xpmax: int, hpmax: int, mpmax: int, apmax: int, spmax: int,
+                 max_experience: int, max_health: int, max_mana: int, max_aura: int, max_stamina: int,
                  strength: int, defense: int, speed: int, agility: int, profieciency: int, magicka: int, charisma: int, intelligence: int, fortitude: int, luck: int,
                  head: list, chest: list, legs: list, feet: list, ambition: list, skills: list, magic: list, arts: list, powers: list, inventory: list) -> None:
         self.name = name
@@ -13,18 +13,18 @@ class User:
         self.race = race
         self.titles = ["Voyager"]
         self.jobs = []
-        self.xp = 0
-        self.xpmax = xpmax
-        self.lvl = 1
-        self.rep = 0
-        self.hp = hpmax
-        self.hpmax = hpmax
-        self.mp = mpmax
-        self.mpmax = mpmax
-        self.ap = apmax
-        self.apmax = apmax
-        self.sp = spmax
-        self.spmax = spmax
+        self.experience = 0
+        self.max_experience = max_experience
+        self.level = 1
+        self.reputation = 0
+        self.health = max_health
+        self.max_health = max_health
+        self.mana = max_mana
+        self.max_mana = max_mana
+        self.aura = max_aura
+        self.max_aura = max_aura
+        self.stamina = max_stamina
+        self.max_stamina = max_stamina
         self.strength = strength
         self.defense = defense
         self.speed = speed
@@ -47,47 +47,43 @@ class User:
         self.companions = []
         self.party = []
         self.inventory = inventory
-        self.prot = int
-        self.magic_prot = int
-        self.atk = int
-        self.magic_atk = int
+        self.attack = tuple
+        self.protection = tuple
         self.lums = 0
-        self.primary = []
-        self.secondary = []
-        self.x = 0
-        self.y = 0
+        self.weapons = tuple
+        self.position = tuple
         self.score = 0
 
     def __repr__(self) -> str:
-        return f"{self.name}, the {self.gender} {self.race} {self.jobs[0]}, is LVL {self.lvl}"
-    
+        return f"{self.name}, the {self.gender} {self.race} {self.jobs[0]}, is level {self.level}"
+
     def heal(self, amount: int):
-        if self.hp + amount < self.hpmax:
-            self.hp += amount
+        if self.health + amount < self.max_health:
+            self.health += amount
         else:
-            self.hp = self.hpmax
-        print(f"{self.name}'s health healed to {self.hp}")
+            self.health = self.max_health
+        print(f"{self.name}'s health healed to {self.health}")
 
     def restore(self, amount: int):
-        if self.mp + amount < self.mpmax:
-            self.mp += amount
+        if self.mana + amount < self.max_mana:
+            self.mana += amount
         else:
-            self.mp = self.mpmax
-        print(f"{self.name}'s mana restored to {self.mp}")
+            self.mana = self.max_mana
+        print(f"{self.name}'s mana restored to {self.mana}")
 
     def refresh(self, amount: int):
-        if self.ap + amount < self.apmax:
-            self.ap += amount
+        if self.aura + amount < self.max_aura:
+            self.aura += amount
         else:
-            self.ap = self.apmax
-        print(f"{self.name}'s aura refreshed to {self.ap}")
+            self.aura = self.max_aura
+        print(f"{self.name}'s aura refreshed to {self.aura}")
 
     def recover(self, amount: int):
-        if self.sp + amount < self.spmax:
-            self.sp += amount
+        if self.stamina + amount < self.max_stamina:
+            self.stamina += amount
         else:
-            self.sp = self.spmax
-        print(f"{self.name}'s stamina recovered to {self.sp}")
+            self.stamina = self.max_stamina
+        print(f"{self.name}'s stamina recovered to {self.stamina}")
 
     def levelup(self, amount: int):
         pass
@@ -99,11 +95,11 @@ def character_creation():
     name = "Malgrieve"
     gender = "Male"
     race = "Ivoran"
-    xpmax = 100
-    hpmax = 100
-    mpmax = 50
-    apmax = 50
-    spmax = 100
+    max_experience = 100
+    max_health = 100
+    max_mana = 50
+    max_aura = 50
+    max_stamina = 100
     strength = 10
     defense = 10
     speed = 10
@@ -125,7 +121,7 @@ def character_creation():
     powers = []
     inventory = []
 
-    return User(name, gender, race, xpmax, hpmax, mpmax, apmax, spmax,
+    return User(name, gender, race, max_experience, max_health, max_mana, max_aura, max_stamina,
                 strength, defense, speed, agility, profieciency, magicka, charisma, intelligence, fortitude, luck,
                 head, chest, legs, feet, ambition, skills, magic, arts, powers, inventory)
 
